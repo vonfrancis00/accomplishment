@@ -250,7 +250,7 @@ export default function DisbursementPage({ data, setData }) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const update = (key, value) => {
-    if (!['payee', 'tin', 'serviceDate'].includes(key)) return
+    if (!['payee', 'tin', 'serviceDate', 'period'].includes(key)) return
     setData(current => ({
       ...current,
       [key]: value,
@@ -408,11 +408,7 @@ export default function DisbursementPage({ data, setData }) {
                 <span>PARTICULARS</span>
                 <p>Payment of services rendered for the period of</p>
                 {field('Service date', 'serviceDate', 'date')}
-                <FormField
-                  label="Service Period"
-                  value={data.period}
-                  readOnly
-                />
+                {field('Service Period', 'period')}
               </div>
             </section>
             <div className="action-bar">

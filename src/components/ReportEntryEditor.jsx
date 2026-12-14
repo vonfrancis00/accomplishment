@@ -43,7 +43,7 @@ export default function ReportEntryEditor({
         aria-expanded={expanded}
         aria-controls={`entry-panel-${entry.id}`}
         id={`entry-toggle-${entry.id}`}
-        className="flex w-full items-center justify-between gap-3 rounded text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-500"
+        className="flex w-full scroll-mt-8 items-center justify-between gap-3 rounded text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-500"
       >
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-3 text-[10px] font-bold tracking-wide text-[#65758a] uppercase">

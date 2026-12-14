@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import { FileText } from 'lucide-react'
 import FormField from '../components/FormField.jsx'
 import ReportEntryEditor from '../components/ReportEntryEditor.jsx'
@@ -24,8 +25,18 @@ export default function ReportFormPage({
       ? null
       : entries[0]?.id
 
+  function toggleEntry(entryId, button) {
+    if (activeEntryId === entryId) {
+      setExpandedEntryId(null)
+      return
+    }
+
+    flushSync(() => setExpandedEntryId(entryId))
+    button.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }
+
   return (
-    <div className="mx-auto grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       <section
         hidden={step !== 0}
         className="rounded-xl border border-[#dfe5ec] bg-white px-4 py-5 shadow-[0_3px_12px_#122a4a03] sm:px-8 sm:py-7 [&_h2]:text-base [&_h2]:font-[650] [&_h2]:tracking-[-.25px] [&_h2]:text-[#122a4a] [&_h2+p]:mt-1 [&_h2+p]:leading-[1.6]"
@@ -104,9 +115,7 @@ export default function ReportFormPage({
               entry={entry}
               index={index}
               expanded={activeEntryId === entry.id}
-              onToggle={() =>
-                setExpandedEntryId(activeEntryId === entry.id ? null : entry.id)
-              }
+              onToggle={event => toggleEntry(entry.id, event.currentTarget)}
               updateEntry={updateEntry}
               updateItem={updateItem}
               addItem={addItem}

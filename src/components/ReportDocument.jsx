@@ -32,11 +32,11 @@ function ReportContent({ profile, entries }) {
         height="5000"
       />
 
-      <h2 className="mt-8 text-center text-[11pt] font-bold leading-tight print:break-after-avoid">
+      <h2 className="mt-8 mb-3 text-center text-[11pt] font-bold leading-tight print:break-after-avoid">
         DAILY ATTENDANCE LOG AND ACCOMPLISHMENT REPORT
       </h2>
 
-      <div className="my-8 space-y-0.5 text-[12pt]">
+      <div className="mb-6 text-[12pt]">
         <p>
           <strong>Name:</strong> {profile.name}
         </p>
